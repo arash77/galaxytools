@@ -46,9 +46,6 @@
                 --no-segmentation
             #end if
             --text-direction '$text_direction'
-            #if $no_legacy_polygons
-                --no-legacy-polygons
-            #end if
     ]]></command>
     <expand macro="env_vars"/>
     <inputs>
@@ -110,7 +107,9 @@
             <option value="vertical-lr">Vertical, left-to-right</option>
             <option value="vertical-rl">Vertical, right-to-left</option>
         </param>
-        <param name="no_legacy_polygons" type="boolean" truevalue="true" falsevalue="false" checked="false" label="Disable legacy polygon output" help="Choose whether to support legacy polygon formats in segmentation input. Enable it for compatibility with older segmentation files."/>
+        <!-- kraken 7.2 removed the legacy polygon extractor; the former
+             no_legacy_polygons option (double-hyphen no.legacy.polygons flag) is
+             deprecated and ignored upstream, so it is no longer exposed here. -->
     </inputs>
     <expand macro="segment_ocr_outputs" native_format="txt" input_image="input_type['image']"/>
     <tests>
@@ -138,7 +137,6 @@
             <param name="pad" value="0"/>
             <param name="temperature" value="0.8"/>
             <param name="text_direction" value="horizontal-tb"/>
-            <param name="no_legacy_polygons" value="true"/>
             <output name="output" ftype="txt">
                 <assert_contents>
                     <has_text text="HISTOIRE"/>
